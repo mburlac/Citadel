@@ -17,7 +17,14 @@ let package = Package(
     ],
     dependencies: [
         // .package(path: "/Users/joannisorlandos/git/joannis/swift-nio-ssh"),
-        .package(url: "https://github.com/Wellz26/swift-nio-ssh.git", "0.3.4" ..< "0.4.0"),
+        // EC fork patch (v2-254): was Wellz26/swift-nio-ssh by RANGE
+        // ("0.3.4" ..< "0.4.0"). A range against a personal account puts every
+        // SSH and SFTP byte one new tag away from changing with no PR and no
+        // diff. Now our own fork, by exact revision. a05e6bb is
+        // Joannis/swift-nio-ssh@citadel2 (c997b6b) plus ONE line of
+        // Package.swift - reviewed 2026-09-04, no source change.
+        .package(url: "https://github.com/mburlac/swift-nio-ssh.git",
+                 revision: "a05e6bbe6b141ee68da3030e00275504c0595d4d"),
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.81.0"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.0.0"),
         .package(url: "https://github.com/attaswift/BigInt.git", from: "5.2.0"),
