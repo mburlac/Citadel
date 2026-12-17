@@ -232,6 +232,10 @@ final class SSHClientSession: Sendable {
                 channel.pipeline.handler(type: NIOSSHHandler.self)
             }.map { sshHandler in
                 SSHClientSession(channel: channel, inboundChannelHandler: inboundChannelHandler, sshHandler: sshHandler)
+            }.flatMapError { error in
+                // A failed handshake (rejected host key, refused auth, login timeout) left the
+                // socket open on the server until its LoginGraceTime, holding a MaxStartups slot.
+                channel.close().recover { _ in }.flatMapThrowing { throw error }
             }
         }.get()
     }
